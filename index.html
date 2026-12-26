@@ -4,241 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ρομανί Νότιας Ελλάδας — Μάθημα 1</title>
-  <style>
-    :root {
-      --bg: #0f141a;
-      --surface: #17202a;
-      --surface-2: #1f2b38;
-      --border: #2d3d4f;
-      --text: #e8eef5;
-      --muted: #9fb0c2;
-      --accent: #58cc02;
-      --accent-ink: #0c1b04;
-      --primary: #38bdf8;
-      --ok-bg: #123322;
-      --ok-border: #22c55e;
-      --err-bg: #3a171c;
-      --err-border: #ef4444;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    html[data-theme="light"] {
-      --bg: #f3f6f9;
-      --surface: #ffffff;
-      --surface-2: #eef2f6;
-      --border: #d5dde6;
-      --text: #16202a;
-      --muted: #526375;
-      --accent: #46a302;
-      --accent-ink: #ffffff;
-      --primary: #0284c7;
-      --ok-bg: #dcfce7;
-      --ok-border: #16a34a;
-      --err-bg: #fee2e2;
-      --err-border: #dc2626;
-      --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-
-    .app {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px 16px 48px;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-      position: sticky;
-      top: 10px;
-      z-index: 10;
-    }
-
-    .brand { font-weight: 700; font-size: 1rem; }
-    .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 9px 14px;
-      font-weight: 600;
-      transition: transform 0.08s ease, opacity 0.15s ease, border-color 0.15s ease;
-    }
-
-    button:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: transparent;
-    }
-
-    .btn-ghost { background: transparent; }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 16px 0;
-    }
-
-    .nav-tabs button.active {
-      border-color: var(--primary);
-      box-shadow: inset 0 0 0 1px var(--primary);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    h1, h2, h3 { margin: 0 0 10px; line-height: 1.25; }
-    h1 { font-size: 1.35rem; }
-    h2 { font-size: 1.15rem; color: var(--primary); }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 18px;
-      font-size: 0.95rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-    }
-
-    th { background: var(--surface-2); }
-
-    ul { margin: 6px 0 14px; padding-left: 20px; }
-    li { margin-bottom: 4px; }
-
-    .progress-wrap {
-      height: 10px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.25s ease;
-    }
-
-    .prompt-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .romany-word {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 4px;
-    }
-
-    .sub { color: var(--muted); font-size: 0.92rem; }
-
-    .options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 560px) {
-      .options.two-col { grid-template-columns: 1fr 1fr; }
-    }
-
-    .opt-btn {
-      text-align: left;
-      padding: 13px 15px;
-      font-size: 1rem;
-    }
-
-    .opt-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-    }
-
-    .opt-btn.wrong {
-      background: var(--err-bg);
-      border-color: var(--err-border);
-    }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      display: none;
-    }
-
-    .feedback.ok { display: block; background: var(--ok-bg); border-color: var(--ok-border); }
-    .feedback.err { display: block; background: var(--err-bg); border-color: var(--err-border); }
-
-    .actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hidden { display: none; }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app">
     <header>
       <div class="brand">Ρομανί Νότιας Ελλάδας</div>
       <div class="meta">
+        <button type="button" class="btn-ghost" id="reminderBtn">⏰ Υπενθύμιση</button>
         <span class="pill" id="xpBadge">XP: 0</span>
         <span class="pill" id="doneBadge">Ολοκληρωμένα: 0/2</span>
         <button type="button" class="btn-ghost" id="themeToggle" aria-label="Εναλλαγή θέματος">☀️ Φωτεινό</button>
       </div>
     </header>
+
+    <div class="card hidden reminder-card" id="reminderBox">
+      <h2 class="reminder-title">Καθημερινή υπενθύμιση (.ics)</h2>
+      <p class="sub reminder-sub">Διάλεξε ώρα και κατέβασε αρχείο ημερολογίου για το Google / Apple Calendar του κινητού σου.</p>
+      <div class="reminder-controls">
+        <input type="time" id="reminderTime" class="reminder-time" value="19:00" />
+        <button type="button" class="btn-primary" id="downloadIcsBtn">Λήψη υπενθύμισης (.ics)</button>
+        <button type="button" class="btn-ghost" id="closeReminderBtn">Κλείσιμο</button>
+      </div>
+    </div>
 
     <nav class="nav-tabs" aria-label="Ενότητες μαθήματος">
       <button type="button" id="tabTheory" class="active">1. Θεωρία</button>
@@ -275,11 +63,11 @@
         </tbody>
       </table>
       <p>Στις <strong>πλάγιες πτώσεις</strong> (όλες εκτός της Ονομαστικής), το οριστικό άρθρο είναι πάντα <strong>ι</strong>.</p>
-	  <p>Σημείωση: οι <strong>πλάγιες πτώσεις</strong> στη Ρομανί γλώσσα είναι η Γενική (του/της), η Αιτιατική (τον/την/το), η Δοτική, η Τοπική, η Αφαιρετική και η Οργανική.</p>
+      <p>Σημείωση: οι <strong>πλάγιες πτώσεις</strong> στη Ρομανί γλώσσα είναι η Γενική (του/της), η Αιτιατική (τον/την/το), η Δοτική, η Τοπική, η Αφαιρετική και η Οργανική.</p>
 
       <h2>Αόριστο Άρθρο</h2>
       <p>Το Αόριστο Άρθρο στη Ρομανί, όπως και στην Ελληνική, είναι το ίδιο με το αριθμητικό <strong>εκ</strong> (=ένας/μία).</p>
-	  <p>Μερικές γλώσσες, όπως η Αγγλική, έχουν ξεχωριστό αόριστο άρθρο. Η Αγγλική έχει το a. Π.χ. ενώ στην Αγγλική λέμε «a boy» (με αόριστο άρθρο) και «one boy» (με αριθμητικό), στην Ρομανί έχουμε μόνο «εκ τσαβό», όπως και στην Ελληνική μόνο «ένα παιδί».</p>
+      <p>Μερικές γλώσσες, όπως η Αγγλική, έχουν ξεχωριστό αόριστο άρθρο. Η Αγγλική έχει το a. Π.χ. ενώ στην Αγγλική λέμε «a boy» (με αόριστο άρθρο) και «one boy» (με αριθμητικό), στην Ρομανί έχουμε μόνο «εκ τσαβό», όπως και στην Ελληνική μόνο «ένα παιδί».</p>
 
       <h2>Ουσιαστικά &amp; Πληθυντικός</h2>
       <ul>
@@ -301,7 +89,7 @@
     <section id="quizScreen" class="card hidden">
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="sub" id="quizCounter">Ερώτηση 1 / 1</div>
-      <h1 id="quizInstruction" style="margin-top:4px;"></h1>
+      <h1 id="quizInstruction" class="quiz-heading"></h1>
 
       <div class="prompt-box">
         <div class="sub" id="quizSub"></div>
@@ -418,15 +206,26 @@
       }
     };
 
-    const defaultState = { theme: "dark", xp: 0, completed: { set1: false, set2: false } };
+    const defaultState = {
+      theme: "dark",
+      xp: 0,
+      completed: { set1: false, set2: false },
+      reminderTime: "19:00"
+    };
+
     let state = loadState();
     let session = { setKey: "set1", queue: [], index: 0, correctCount: 0, mistakes: [], answered: false };
 
     function loadState() {
       try {
-        return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          ...defaultState,
+          ...parsed,
+          completed: { ...defaultState.completed, ...(parsed.completed || {}) }
+        };
       } catch {
-        return { ...defaultState };
+        return { ...defaultState, completed: { ...defaultState.completed } };
       }
     }
 
@@ -445,6 +244,60 @@
       document.getElementById("xpBadge").textContent = `XP: ${state.xp}`;
       const done = Object.values(state.completed).filter(Boolean).length;
       document.getElementById("doneBadge").textContent = `Ολοκληρωμένα: ${done}/2`;
+    }
+
+    function escapeIcsText(str) {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
+    }
+
+    function downloadDailyReminder(timeStr) {
+      const [hh, mm] = (timeStr || "19:00").split(":").map((n) => parseInt(n, 10));
+      const now = new Date();
+      const start = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        Number.isFinite(hh) ? hh : 19,
+        Number.isFinite(mm) ? mm : 0,
+        0
+      );
+      if (start <= now) start.setDate(start.getDate() + 1);
+
+      const end = new Date(start.getTime() + 15 * 60 * 1000);
+      const pad = (n) => String(n).padStart(2, "0");
+      const fmtLocal = (d) =>
+        `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+
+      const url = window.location.href.split("#")[0];
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Romany SGR//Daily Reminder//EL",
+        "BEGIN:VEVENT",
+        `UID:romany-sgr-daily-${Date.now()}`,
+        `DTSTAMP:${fmtLocal(now)}`,
+        `DTSTART:${fmtLocal(start)}`,
+        `DTEND:${fmtLocal(end)}`,
+        "RRULE:FREQ=DAILY",
+        `SUMMARY:${escapeIcsText("Η Ρομανί σε περιμένει")}`,
+        `DESCRIPTION:${escapeIcsText("Κάθε μέρα κι από λίγο! Άνοιξε το μάθημα: " + url)}`,
+        `URL:${url}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "romani-daily-reminder.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
 
     function shuffle(arr) {
@@ -573,6 +426,22 @@
       }
     }
 
+    const reminderBox = document.getElementById("reminderBox");
+    const reminderTime = document.getElementById("reminderTime");
+    if (state.reminderTime) reminderTime.value = state.reminderTime;
+
+    document.getElementById("reminderBtn").addEventListener("click", () => {
+      reminderBox.classList.toggle("hidden");
+    });
+    document.getElementById("closeReminderBtn").addEventListener("click", () => {
+      reminderBox.classList.add("hidden");
+    });
+    document.getElementById("downloadIcsBtn").addEventListener("click", () => {
+      state.reminderTime = reminderTime.value || "19:00";
+      saveState();
+      downloadDailyReminder(state.reminderTime);
+    });
+
     document.getElementById("themeToggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       saveState();
@@ -600,7 +469,13 @@
     });
 
     document.getElementById("resetProgressBtn").addEventListener("click", () => {
-      state = { ...defaultState, theme: state.theme };
+      const savedReminderTime = state.reminderTime;
+      state = {
+        ...defaultState,
+        completed: { ...defaultState.completed },
+        theme: state.theme,
+        reminderTime: savedReminderTime
+      };
       saveState();
     });
 
