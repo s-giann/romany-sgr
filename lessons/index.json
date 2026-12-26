@@ -1,0 +1,17 @@
+{
+  "lessons": [
+    {
+      "id": "lesson1",
+      "title": "Μάθημα 1: Άρθρα και Ουσιαστικά",
+      "shortTitle": "Μάθημα 1",
+      "file": "lessons/lesson1.json",
+      "builtin": true
+    },
+    {
+      "id": "lesson2",
+      "title": "Μάθημα 2: Προσωπική Αντωνυμία στην Ονομαστική Πτώση",
+      "shortTitle": "Μάθημα 2",
+      "file": "lessons/lesson2.json"
+    }
+  ]
+}
